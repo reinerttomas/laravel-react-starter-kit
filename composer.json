@@ -59,20 +59,30 @@
         "lint:check": [
             "pint --parallel --test"
         ],
-        "phpstan": ["vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G"],
-        "phpstan:baseline": ["vendor/bin/phpstan analyse -c phpstan.neon --generate-baseline --allow-empty-baseline --memory-limit=1G"],
-        "rector": ["vendor/bin/rector process --dry-run"],
-        "rector:fix": ["vendor/bin/rector process"],
-        "check": [
-            "bun run lint:check",
-            "bun run format:check",
-            "bun run types:check",
-            "@test"
+        "phpstan": [
+            "vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G"
+        ],
+        "phpstan:baseline": [
+            "vendor/bin/phpstan analyse -c phpstan.neon --generate-baseline --allow-empty-baseline --memory-limit=1G"
+        ],
+        "rector": [
+            "vendor/bin/rector process"
+        ],
+        "rector:check": [
+            "vendor/bin/rector process --dry-run"
         ],
         "test": [
             "@php artisan config:clear --ansi",
-            "@lint:check",
             "@php artisan test"
+        ],
+        "check": [
+            "@rector:check",
+            "@phpstan",
+            "@lint",
+            "@test",
+            "bun run lint:check",
+            "bun run format:check",
+            "bun run types:check"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
