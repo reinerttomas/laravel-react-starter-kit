@@ -1,0 +1,13 @@
+parameters:
+    paths:
+        - app/
+        - tests/
+
+    level: 6
+
+    ignoreErrors:
+        - message: '#Call to protected method skipUnlessFortifyFeature\(\) of class Tests\\TestCase\.#'
+          paths:
+              - tests/
+
+    excludePaths:
